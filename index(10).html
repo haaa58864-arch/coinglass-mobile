@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>CoinGlass Desktop</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;background:#101114;color:#fff;font:16px Arial,sans-serif}
+    header{height:48px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#17191e}
+    header strong{font-size:16px}
+    button{background:#292d35;color:#fff;border:0;border-radius:6px;padding:8px 12px;font-size:14px}
+    main{height:calc(100% - 48px);overflow:auto}
+    iframe{display:block;width:1280px;min-width:1280px;height:100%;border:0;background:#fff}
+    .wrap{width:100%;height:100%;overflow:auto}
+  </style>
+</head>
+<body>
+  <header>
+    <strong>CoinGlass Desktop</strong>
+    <button onclick="window.open('https://legend.coinglass.com/','_blank')">Открыть отдельно</button>
+    <button onclick="document.querySelector('iframe').src='https://legend.coinglass.com/'">Обновить</button>
+  </header>
+  <main><div class="wrap"><iframe src="https://legend.coinglass.com/" title="CoinGlass Legend"></iframe></div></main>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
